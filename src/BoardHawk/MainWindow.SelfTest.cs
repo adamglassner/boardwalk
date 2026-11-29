@@ -793,7 +793,7 @@ public partial class MainWindow
             await Test("Card dialog opens" + suffix, async () => { await ShowDialogForShot(new CardDialog(sw, doing.Cards.First(c => c.Title == "Crash when saving")), "dialog-card" + suffix); return true; });
             await Test("New board dialog opens" + suffix, async () => { await ShowDialogForShot(new NewBoardDialog(), "dialog-new-board" + suffix); return true; });
             await Test("Board settings dialog opens" + suffix, async () => { await ShowDialogForShot(new BoardDialog(sw), "dialog-board" + suffix); return true; });
-            await Test("Message dialog opens" + suffix, async () => { await ShowDialogForShot(new MessageDialog("Delete this board?", "Website refresh and its 12 cards will be deleted. Undo (Ctrl+Z) brings it back.", MessageDialog.Kind.Warning, "Delete", "Cancel"), "dialog-message" + suffix); return true; });
+            await Test("Message dialog opens" + suffix, async () => { await ShowDialogForShot(MessageDialog.ForPreview("Delete this board?", "Website refresh and its 12 cards will be deleted. Undo (Ctrl+Z) brings it back. Delete it?", MessageDialog.Kind.Question, true), "dialog-message" + suffix); return true; });
             await Test("Changelog opens" + suffix, async () => { await ShowDialogForShot(new ChangelogDialog(sw), "dialog-changelog" + suffix); return true; });
             await Test("Stats open" + suffix, async () => { await ShowDialogForShot(new StatsDialog(sw), "dialog-stats" + suffix); return true; });
             await Test("Text prompt opens" + suffix, async () => { await ShowDialogForShot(new TextPromptDialog("Rename column", "Column (status) name:", "In progress"), "dialog-prompt" + suffix); return true; });

@@ -52,6 +52,9 @@ public sealed class MessageDialog : DialogBase
         else AddButton("OK", primary: true);
     }
 
+    /// <summary>For the self-test's screenshots: a message box that isn't shown modally.</summary>
+    internal static MessageDialog ForPreview(string title, string message, Kind kind, bool yesNo) => new(null, title, message, kind, yesNo);
+
     public static void Show(Window owner, string title, string message, Kind kind = Kind.Info)
     {
         if (SelfTestIntercept(title, message)) return;
