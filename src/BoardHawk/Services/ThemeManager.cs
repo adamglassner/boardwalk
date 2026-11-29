@@ -52,7 +52,8 @@ public static class ThemeManager
 
         var accent = Accents.FirstOrDefault(a => a.Name == s.Accent);
         if (accent.Name == null) accent = Accents[0];
-        var acc = IsDark ? accent.Dark : accent.Light;
+        // Dark mode uses a deeper shade than before so buttons keep white text, like the other Bytehawk apps
+        var acc = IsDark ? Blend(accent.Light, accent.Dark, 0.35) : accent.Light;
 
         var d = new ResourceDictionary();
         void B(string key, Color c) { var b = new SolidColorBrush(c); b.Freeze(); d[key] = b; d[key + "Color"] = c; }
@@ -165,7 +166,7 @@ public static class ThemeManager
 
         B("Accent", acc);
         B("AccentHover", Blend(acc, IsDark ? Colors.White : Colors.Black, 0.12));
-        B("AccentText", IsDark ? C("#111111") : Colors.White);
+        B("AccentText", Colors.White);
         B("AccentSoft", Color.FromArgb((byte)(IsDark ? 0x40 : 0x26), acc.R, acc.G, acc.B));
         B("AccentSoftHover", Color.FromArgb((byte)(IsDark ? 0x55 : 0x38), acc.R, acc.G, acc.B));
         B("Selection", Color.FromArgb(0x66, acc.R, acc.G, acc.B));

@@ -100,41 +100,49 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-                <DockPanel x:Name="BoardHeader" Grid.Row="0" Margin="36,28,32,20">
-                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Button x:Name="UndoButton" Style="{StaticResource IconButton}" Content="&#xE7A7;" Width="38" Height="38" ToolTip="Undo (Ctrl+Z)" Click="Undo_Click"/>
-                        <Button x:Name="RedoButton" Style="{StaticResource IconButton}" Content="&#xE7A6;" Width="38" Height="38" ToolTip="Redo (Ctrl+Y)" Click="Redo_Click" Margin="0,0,10,0"/>
-                        <Grid Width="200" Margin="0,0,8,0">
-                            <TextBox x:Name="SearchBox" Padding="32,9,10,9" TextChanged="SearchBox_TextChanged" ToolTip="Search cards (Ctrl+F)"/>
-                            <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" FontSize="14" HorizontalAlignment="Left" Margin="11,0,0,0"
-                                       Foreground="{DynamicResource TextSecondary}" IsHitTestVisible="False"/>
-                            <TextBlock x:Name="SearchHint" Text="Search cards" Foreground="{DynamicResource TextSecondary}" Margin="33,0,0,0"
-                                       VerticalAlignment="Center" IsHitTestVisible="False"/>
-                        </Grid>
-                        <ComboBox x:Name="LabelFilter" Width="136" Margin="0,0,8,0" MinHeight="40" VerticalContentAlignment="Center"
-                                  ToolTip="Show only cards with this label" SelectionChanged="LabelFilter_SelectionChanged"/>
-                        <Button x:Name="AddColumnButton" Style="{StaticResource GhostButton}" Margin="0,0,8,0" Click="AddColumn_Click" ToolTip="Add a column (status)">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" FontSize="12" Margin="0,0,8,0"/>
-                                <TextBlock Text="Column"/>
-                            </StackPanel>
-                        </Button>
-                        <Button x:Name="AddCardButton" Style="{StaticResource PrimaryButton}" Margin="0,0,6,0" Click="AddCard_Click" ToolTip="Add a card (Ctrl+N)">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" FontSize="12" Margin="0,0,8,0" Foreground="{DynamicResource AccentText}"/>
-                                <TextBlock Text="Add card"/>
-                            </StackPanel>
-                        </Button>
-                        <Button x:Name="BoardMenuButton" Style="{StaticResource IconButton}" Content="&#xE712;" Width="40" Height="40" ToolTip="Board options" Click="BoardMenu_Click"/>
-                    </StackPanel>
-                    <Border x:Name="BoardTile" Width="56" Height="56" CornerRadius="14" Margin="0,0,16,0" VerticalAlignment="Center">
-                        <TextBlock x:Name="BoardTileGlyph" Style="{StaticResource Icon}" Text="&#xE8A9;" FontSize="24"/>
-                    </Border>
-                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                        <TextBlock x:Name="BoardTitle" Style="{StaticResource PageTitle}" ToolTip="Double-click to rename (F2)" MouseLeftButtonDown="BoardTitle_MouseDown"/>
-                        <TextBlock x:Name="BoardSubtitle" Foreground="{DynamicResource TextSecondary}" FontSize="14" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
-                    </StackPanel>
-                </DockPanel>
+                <StackPanel x:Name="BoardHeader" Grid.Row="0" Margin="36,26,32,18">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="UndoButton" Style="{StaticResource IconButton}" Content="&#xE7A7;" Width="38" Height="38" ToolTip="Undo (Ctrl+Z)" Click="Undo_Click"/>
+                            <Button x:Name="RedoButton" Style="{StaticResource IconButton}" Content="&#xE7A6;" Width="38" Height="38" ToolTip="Redo (Ctrl+Y)" Click="Redo_Click" Margin="0,0,4,0"/>
+                            <Button x:Name="BoardMenuButton" Style="{StaticResource IconButton}" Content="&#xE712;" Width="38" Height="38" ToolTip="Board options" Click="BoardMenu_Click"/>
+                        </StackPanel>
+                        <Border x:Name="BoardTile" Width="52" Height="52" CornerRadius="14" Margin="0,0,16,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="BoardTileGlyph" Style="{StaticResource Icon}" Text="&#xE8A9;" FontSize="24"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock x:Name="BoardTitle" Style="{StaticResource PageTitle}" TextTrimming="CharacterEllipsis" ToolTip="Double-click to rename (F2)" MouseLeftButtonDown="BoardTitle_MouseDown"/>
+                            <TextBlock x:Name="BoardSubtitle" Foreground="{DynamicResource TextSecondary}" FontSize="14" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel Margin="0,18,0,0">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button x:Name="AddColumnButton" Style="{StaticResource GhostButton}" Margin="0,0,8,0" Click="AddColumn_Click" ToolTip="Add a column (status)">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" FontSize="12" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Column"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="AddCardButton" Style="{StaticResource PrimaryButton}" Click="AddCard_Click" ToolTip="Add a card (Ctrl+N)">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" FontSize="12" Margin="0,0,8,0" Foreground="{DynamicResource AccentText}"/>
+                                    <TextBlock Text="Add card"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Grid Width="240" Margin="0,0,8,0">
+                                <TextBox x:Name="SearchBox" Padding="32,9,10,9" TextChanged="SearchBox_TextChanged" ToolTip="Search cards (Ctrl+F)"/>
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" FontSize="14" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="11,0,0,0"
+                                           Foreground="{DynamicResource TextSecondary}" IsHitTestVisible="False"/>
+                                <TextBlock x:Name="SearchHint" Text="Search cards" Foreground="{DynamicResource TextSecondary}" Margin="33,0,0,0"
+                                           VerticalAlignment="Center" IsHitTestVisible="False"/>
+                            </Grid>
+                            <ComboBox x:Name="LabelFilter" Width="150" MinHeight="40" VerticalContentAlignment="Center"
+                                      ToolTip="Show only cards with this label" SelectionChanged="LabelFilter_SelectionChanged"/>
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
 
                 <ScrollViewer x:Name="BoardScroll" Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
                               Padding="36,0,32,18" PreviewMouseWheel="BoardScroll_PreviewMouseWheel" Focusable="False">

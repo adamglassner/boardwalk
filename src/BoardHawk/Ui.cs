@@ -237,7 +237,7 @@ internal static class Ui
     public static RadioButton ChoiceTile(string group, string title, string text, bool isChecked, Action onPick, double width = double.NaN)
     {
         var sp = new StackPanel();
-        sp.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, FontSize = 14 });
+        sp.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, FontSize = 14, TextWrapping = TextWrapping.Wrap });
         if (!string.IsNullOrEmpty(text)) sp.Children.Add(Muted(text, 12.5).Also(t => t.Margin = new Thickness(0, 2, 0, 0)));
         var rb = new RadioButton { Content = sp, GroupName = group, IsChecked = isChecked, Style = S("ChoiceTile"), Width = width };
         System.Windows.Automation.AutomationProperties.SetName(rb, title);
