@@ -1,0 +1,22 @@
+[Unit]
+Description=BoardHawk Server (sync for the BoardHawk kanban app)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+User=boardhawk
+Group=boardhawk
+WorkingDirectory=/opt/boardhawk-server
+ExecStart=/opt/boardhawk-server/BoardHawkServer
+Environment=BH_DATA=/var/lib/boardhawk-server
+Environment=BH_PORT=8486
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/boardhawk-server
+
+[Install]
+WantedBy=multi-user.target

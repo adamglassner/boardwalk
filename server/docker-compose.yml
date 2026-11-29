@@ -1,0 +1,15 @@
+# BoardHawk Server with Docker Compose:  docker compose up -d   then open http://<this machine>:8486
+services:
+  boardhawk:
+    image: ghcr.io/adamglassner/boardhawk-server:latest
+    container_name: boardhawk-server
+    restart: unless-stopped
+    ports:
+      - "8486:8486"
+    volumes:
+      - ./boardhawk-data:/data
+    environment:
+      # Optional: create the first admin here instead of on the web panel's setup page
+      # BH_ADMIN_USERNAME: admin
+      # BH_ADMIN_PASSWORD: change-me-please
+      TZ: America/New_York
