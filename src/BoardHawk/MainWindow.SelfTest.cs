@@ -576,7 +576,7 @@ public partial class MainWindow
                 && !GitHubService.TryParseRepo("not a repo", out _, out _);
             var i = GitHubService.ParseLink("https://github.com/adamglassner/boardwalk/issues/34");
             var p = GitHubService.ParseLink("https://github.com/adamglassner/boardwalk/pull/7#discussion");
-            return repo && i is { IsPull: false, Number: 34, Repo: "boardhawk" } && p is { IsPull: true, Number: 7 }
+            return repo && i is { IsPull: false, Number: 34, Repo: "boardwalk" } && p is { IsPull: true, Number: 7 }
                 && GitHubService.ParseLink("https://example.com/issues/3") == null;
         });
 
